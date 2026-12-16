@@ -40,13 +40,10 @@ reader/
 - 501話〜: `nice4/latest/strips/nice_NNNN_strip.png`（extract_latest.py の出力）
 - 1コマ目: 1〜500 `nice4/panels/nice_NNN_1.png`、501〜 `nice4/latest/panels/nice_NNNN_1.png`
 
-**644〜759話は `latest/` から作り直さない（2026-12-16）。** `latest/` の644〜758番は、書き出し版 `nice4-N.jpg` の番号と1つずれている
-（`nice4-322` の左列＝644話を空白とみなしたため。651番だけは合っている）。`docs/` の画像は書き出し版の番号に直してあり、
-`build.py` は既にあるファイルを飛ばすので、ふだんの更新では戻らない。消して作り直すと、ずれが戻る。
+**話数の対応は `../numbering/nice_numbering.py` だけに書く（2026-12-16）。** `latest/` の644〜759話は番号が1つずれ、書き出し版の79・80話は
+ファイル名が逆になっている。`build.py` はこの対応表を通して元の画像を選ぶので、作り直しても番号は戻らない。push の前に `../numbering/check_numbers.py` で点検する。
 
-- 番号の対応（正しい番号 ← `latest/` の番号）: 644 ← 無い、645〜650 ← 644〜649、651 ← 651、652 ← 650、653〜759 ← 652〜758
-- 644話は Clip Studio フォルダの `nice4-322.jpg` の左列から、753話は `nice4-753.jpg` から作った（`latest/` の753話は4コマ目の線画が抜けている）
-- 表紙の0701・0751は、nice-panels の `webp/nice_NNNN_1.webp`（番号は直し済み）から作った
+- 644話は Clip Studio フォルダの `nice4-322.jpg` の左列から、753話は `nice4-753.jpg` から作った（`latest/` の753話は4コマ目の線画が抜けている）。作り直すと書き出し版の `nice4-N.jpg` から作るので、余白が少し変わる
 
 ## 公開範囲
 

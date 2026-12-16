@@ -16,6 +16,7 @@ import datetime as dt
 import html
 import json
 import re
+import sys
 import urllib.request
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -23,6 +24,11 @@ from pathlib import Path
 from PIL import Image, ImageOps
 
 NICE4 = Path('/Volumes/sat_SSD/manga/nice/nice4')
+# 元データには古い番号のままの話がある。正しい話数への対応は numbering/nice_numbering.py だけに書く
+sys.path.insert(0, str(NICE4 / 'numbering'))
+from nice_numbering import export_no, old_ep  # noqa: E402
+
+FROM_EXPORT = {644, 753}      # latest/ に無い話(644)と、線画が抜けている話(753の4コマ目)
 SITE = Path(__file__).resolve().parent / 'docs'
 CHUNK = 50
 STRIP_W, STRIP_Q = 800, 60
@@ -31,10 +37,10 @@ COMIC_ID = 3681
 
 
 def strip_src(n: int) -> Path:
-    if n >= 501:
-        return NICE4 / 'latest' / 'strips' / f'nice_{n:04d}_strip.png'
+    if n >= 501 and n not in FROM_EXPORT:
+        return NICE4 / 'latest' / 'strips' / f'nice_{old_ep(n):04d}_strip.png'
     for ext in ('jpg', 'png'):
-        p = NICE4 / f'nice4-{n}.{ext}'
+        p = NICE4 / f'nice4-{export_no(n)}.{ext}'
         if p.exists():
             return p
     raise FileNotFoundError(f'strip {n}')
@@ -49,8 +55,8 @@ def strip_src_ok(n: int) -> bool:
 
 def panel1_src(n: int) -> Path:
     if n >= 501:
-        return NICE4 / 'latest' / 'panels' / f'nice_{n:04d}_1.png'
-    return NICE4 / 'panels' / f'nice_{n:03d}_1.png'
+        return NICE4 / 'latest' / 'panels' / f'nice_{old_ep(n):04d}_1.png'
+    return NICE4 / 'panels' / f'nice_{old_ep(n):03d}_1.png'
 
 
 def make_strip(n: int) -> str:
